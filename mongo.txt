@@ -1,0 +1,19 @@
+use Library_DB
+db.createCollection('books')
+db.books.insertMany([
+  {title:'harry potter',author:'jk roling',genre:'adventure',publish_year:2012,available_copies:3},
+  {title:'doctor driving',author:'yash',genre:'fun',publish_year:2013,available_copies:4},
+  {title:'witch and queen',author:'neel',genre:'fairy tale',publish_year:2022,available_copies:8},
+  {title:'harry potter 2',author:'jk roling',genre:'adventure',publish_year:2026,available_copies:3},
+  {title:'atomic habits',author:'mayank',genre:'self development',publish_year:2015,available_copies:7},
+])
+db.books.find()
+db.books.find({publish_year:{$gt:2015}})
+db.books.find({author:'jk roling'})
+db.books.updateOne({title:'harry potter'},{$inc:{available_copies:1}})
+db.books.find()
+db.books.updateMany({available_copies:{$gt:0}},{$inc:{available_copies:-1}})
+db.books.deleteOne({_id:ObjectId('6a55ae3a3df60ccaf98ce5b3')})
+db.books.deleteMany({available_copies:0})
+
+
